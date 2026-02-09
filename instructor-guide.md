@@ -78,16 +78,15 @@ pip --version
 ### Part 1: Your First DAG (15 min)
 
 **Key Points to Emphasize:**
+- **DAGs must be `.py` files** — Airflow imports Python files, not notebooks
 - DAG file location matters (`~/airflow-lab/dags/`)
 - Airflow scans for DAGs periodically (30-60 seconds)
 - Use "Trigger DAG" for manual runs
 - Logs are available in the UI
 
-**Common Mistakes:**
-- Syntax errors prevent DAG from loading
-- Forgetting to unpause the DAG
-- Looking in wrong location for logs
-
+**Why `.py` and Not Notebooks:**
+Students may ask why we're not using Jupyter notebooks. Explain:
+> "Airflow's scheduler imports Python files to discover DAGs. It doesn't execute notebooks. In production, all DAGs are `.py` files in a `dags/` folder — this is the industry standard."
 **Verification:**
 - All three tasks show green in Graph view
 - Log output shows expected print statements
@@ -157,6 +156,9 @@ The random failure has a 30% success rate. If it succeeds first try, ask student
 
 ### Q: What's the difference between `schedule` and `schedule_interval`?
 **A:** `schedule` is the newer syntax (Airflow 2.4+). `schedule_interval` is deprecated but still works. Use `schedule`.
+
+### Q: Why are we using `.py` files instead of notebooks?
+**A:** Airflow's scheduler imports Python files from the `dags/` folder to discover DAGs. It doesn't execute notebooks. All production Airflow deployments use `.py` files — this is how the tool works.
 
 ### Q: Can I use local time instead of UTC?
 **A:** Airflow uses UTC by default. You can configure timezones, but UTC is recommended for production to avoid DST issues.
