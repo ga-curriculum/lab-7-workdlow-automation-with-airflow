@@ -158,6 +158,16 @@ gcloud composer environments storage dags import \
 
 ## Part 1: Your First DAG (15 minutes)
 
+### Why `.py` Files?
+
+Airflow DAGs **must be Python files** (`.py`), not notebooks. The Airflow scheduler scans the `dags/` folder, imports each `.py` file, and registers any DAG objects it finds. This is how Airflow works in production.
+```
+~/airflow-lab/dags/
+├── hello_airflow.py     ✅ Airflow discovers this
+├── sales_pipeline.py    ✅ Airflow discovers this
+└── my_dag.ipynb         ❌ Ignored (notebooks don't work)
+```
+
 ### Task 1.1: Create the DAG File
 
 Create a file `~/airflow-lab/dags/hello_airflow.py`:
