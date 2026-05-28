@@ -1,11 +1,11 @@
 # Requirements for Lab 07: Building Data Pipelines with Apache Airflow
 #
 # Installation:
-# pip install apache-airflow==2.7.3 --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.7.3/constraints-3.9.txt"
+# pip install apache-airflow==3.2.1rc1 --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.7.3/constraints-3.9.txt"
 #
 # Note: Replace constraints-3.9.txt with your Python version (3.8, 3.9, 3.10, or 3.11)
 
-apache-airflow==2.7.3
+apache-airflow==3.2.1rc1
 
 # Optional providers (uncomment if needed)
 # apache-airflow-providers-amazon  # For S3, MWAA
